@@ -38,5 +38,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MyAndroidApp-1021"
+rootProject.name = "RFID-WeiPu"
 include(":app")

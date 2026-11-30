@@ -7,13 +7,13 @@ plugins {
 }
 
 android {
-    namespace = "com.hxb.myandroidapp_1021"
+    namespace = "com.hxb.rfid_weipu"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.hxb.myandroidapp_1021"
+        applicationId = "com.hxb.rfid_weipu"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

@@ -1,4 +1,4 @@
-package com.hxb.myandroidapp_1021.core.theme
+package com.hxb.rfid_weipu.core.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
