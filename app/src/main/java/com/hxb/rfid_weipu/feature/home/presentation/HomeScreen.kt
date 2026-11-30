@@ -61,7 +61,6 @@ import com.hxb.rfid_weipu.feature.home.domain.model.HomeUiState
  */
 private data class ModuleEntry(
     val title: String,
-    val description: String,
     val icon: ImageVector,
     val color: Color,
     val onClick: () -> Unit
@@ -101,11 +100,11 @@ private fun HomeContent(
 ) {
     val entries = uiState.modules.map { module ->
         when (module) {
-            HomeModule.Inbound -> ModuleEntry("入库绑定", "录入原料信息并写入 RFID 标签", Icons.Outlined.Link, InboundColor, onInboundClick)
-            HomeModule.Outbound -> ModuleEntry("出库解绑", "扫描标签确认出库并初始化", Icons.Outlined.LinkOff, OutboundColor, onOutboundClick)
-            HomeModule.Inventory -> ModuleEntry("盘存扫描", "按盘点表扫描在库物料", Icons.Outlined.Radar, InventoryColor, onInventoryClick)
-            HomeModule.Query -> ModuleEntry("数据查询", "查询物料状态与异常处理", Icons.Outlined.Search, QueryColor, onQueryClick)
-            HomeModule.Settings -> ModuleEntry("参数设置", "RFID 参数与数据库同步", Icons.Outlined.Settings, SettingsColor, onSettingsClick)
+            HomeModule.Inbound -> ModuleEntry("入库绑定", Icons.Outlined.Link, InboundColor, onInboundClick)
+            HomeModule.Outbound -> ModuleEntry("出库解绑", Icons.Outlined.LinkOff, OutboundColor, onOutboundClick)
+            HomeModule.Inventory -> ModuleEntry("盘存扫描", Icons.Outlined.Radar, InventoryColor, onInventoryClick)
+            HomeModule.Query -> ModuleEntry("数据查询", Icons.Outlined.Search, QueryColor, onQueryClick)
+            HomeModule.Settings -> ModuleEntry("参数设置", Icons.Outlined.Settings, SettingsColor, onSettingsClick)
         }
     }
     Scaffold(
@@ -188,7 +187,7 @@ private fun ModuleTile(entry: ModuleEntry) {
         onClick = entry.onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 132.dp),
+            .heightIn(min = 112.dp),
         shape = RoundedCornerShape(4.dp),
         colors = CardDefaults.cardColors(containerColor = entry.color, contentColor = Color.White),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
@@ -207,12 +206,6 @@ private fun ModuleTile(entry: ModuleEntry) {
                 text = entry.title,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = entry.description,
-                style = MaterialTheme.typography.bodySmall,
-                color = Color.White.copy(alpha = 0.85f)
             )
         }
     }

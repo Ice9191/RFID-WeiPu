@@ -18,10 +18,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Login
 import androidx.compose.material.icons.outlined.Apartment
@@ -112,8 +110,7 @@ private fun LoginContent(
                 .fillMaxSize()
                 .systemBarsPadding()
                 .imePadding()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp, vertical = 32.dp),
+                .padding(horizontal = 24.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
@@ -122,7 +119,7 @@ private fun LoginContent(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 LoginHeader()
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(24.dp))
                 LoginFormCard(
                     uiState = uiState,
                     onUserIdChange = onUserIdChange,
@@ -170,12 +167,6 @@ private fun LoginHeader() {
         style = MaterialTheme.typography.headlineMedium,
         fontWeight = FontWeight.Bold,
         color = Color.White
-    )
-    Spacer(modifier = Modifier.height(4.dp))
-    Text(
-        text = "入库绑定 · 出库解绑 · 盘存扫描 · 数据查询",
-        style = MaterialTheme.typography.bodyMedium,
-        color = Color.White.copy(alpha = 0.75f)
     )
 }
 
